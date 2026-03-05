@@ -1,26 +1,28 @@
-body {
-  margin: 0;
-  background-image: url(https://images.unsplash.com/photo-1587474260584-136574528ed5?fm=jpg&q=60&w=3000);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
-}
+ body{
+    background-image: url(assets/nature1.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    margin:0;
 
-#clock-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
+     /*OPTIONAL*/
 
-#clock {
-  font-family: monospace;
-  font-size: 6.5rem;
-  font-weight: bold;
-  text-align: center;
-  color: white;
-  backdrop-filter: blur(5px);
-  width: 100%;
-  background-color: hsla(0, 0%, 100%, 0.1);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    align-items: center;
 }
+.clock-container{
+    backdrop-filter: blur(5px);
+    width: 100vw;
+    padding: 10px 0px;
+}
+.clock{
+   color: white;
+   font-size: 6rem;
+   font-weight: bold;
+   font-family: monospace;
+   text-align: center;
+   text-shadow: 3px 3px 5px hsl(0, 0%, 0%, 0.75);
+}  

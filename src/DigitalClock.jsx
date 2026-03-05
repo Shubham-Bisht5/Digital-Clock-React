@@ -1,37 +1,39 @@
-import { useState, useEffect } from "react";
-import "./DigitalClock.css";
+import react, {useState, useEffect} from 'react';
 
-function DigitalClock() {
-  const [time, setTime] = useState("");
+function DigitalClock(){
 
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
+    const [time, setTime] = useState(new Date());
 
-      let hours = now.getHours();
-      const meridiem = hours >= 12 ? "PM" : "AM";
+     useEffect(() => {
+         const intervalId =setInterval(() => {
+            setTime(new Date())
+         }, 1000);
 
-      hours = hours % 12 || 12;
-      hours = hours.toString().padStart(2, "0");
+         return() => {
+            clearInterval(intervalId);
+         }
+    },[]);
 
-      const minutes = now.getMinutes().toString().padStart(2, "0");
-      const seconds = now.getSeconds().toString().padStart(2, "0");
+    function formatTime(){
+        let hours = time.getHours();
+        const minutes = time.getMinutes();
+        const seconds = time.getSeconds();
+        const meridiem = hours >= 12 ? "PM" : "AM";
 
-      const timeString = `${hours}:${minutes}:${seconds} ${meridiem}`;
-      setTime(timeString);
-    };
+        hours = hours % 12 || 12;
 
-    updateClock(); // run immediately
-    const interval = setInterval(updateClock, 1000);
+        return `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)} ${meridiem}`; 
+    }
 
-    return () => clearInterval(interval); // cleanup
-  }, []);
-
-  return (
-    <div id="clock-container">
-      <div id="clock">{time}</div>
-    </div>
-  );
+    function padZero(number){
+       return (number < 10 ? "0" : "" ) + number;
+    }
+    return(
+        <div className='clock-container'>
+            <div className='clock'>
+               <span>{formatTime()}</span>
+            </div>
+        </div>);
 }
 
 export default DigitalClock;
